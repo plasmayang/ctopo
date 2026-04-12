@@ -26,7 +26,11 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
   5. std::pmr memory resources (synchronized_pool_resource, monotonic_buffer_resource) are available and functional
   6. OCCT BRep to point cloud adapter skeleton compiles and converts TopoDS_Shape to PointCloud
   7. ABI stability verified: symbols export consistently across different compile flags (debug/release, -fPIC variations)
-**Plans**: TBD
+**Plans**: 3 plans
+**Plan list**:
+- [ ] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
+- [ ] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
+- [ ] 01-03-PLAN.md — Test infrastructure + ABI stability verification
 
 ### Phase 2: Core Algorithm — Correctness First
 **Goal**: Users can compute valid 0D/1D persistent homology from point cloud or mesh data with results validated against Ripser
@@ -40,7 +44,11 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
   5. PHEngineRipser computes 0D and 1D persistence pairs matching Ripser output within numerical tolerance (epsilon < 1e-6)
   6. PersistenceDiagram outputs birth-death pairs with dimension metadata in standard format
   7. Unit tests pass for core algorithm correctness, and memory sanitizers (asan/msan) report zero leaks
-**Plans**: TBD
+**Plans**: 3 plans
+**Plan list**:
+- [ ] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
+- [ ] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
+- [ ] 01-03-PLAN.md — Test infrastructure + ABI stability verification
 
 ### Phase 3: Runtime Dispatch and OCCT Integration
 **Goal**: Users benefit from automatic algorithm selection and can analyze OCCT BRep geometry end-to-end
@@ -52,7 +60,11 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
   3. OCCT adapter converts BRep topology (TopoDS_Shape) to point cloud for TDA analysis
   4. End-to-end OCCT mesh demo processes BRep input through to persistence diagram output
   5. OCCT find_package integration works in consumer projects with correct target linkage
-**Plans**: TBD
+**Plans**: 3 plans
+**Plan list**:
+- [ ] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
+- [ ] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
+- [ ] 01-03-PLAN.md — Test infrastructure + ABI stability verification
 
 ### Phase 4: Extended Capabilities
 **Goal**: Users can leverage advanced filtrations, alternative homology engines, and diagram distance metrics for sophisticated analysis
@@ -66,7 +78,11 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
   5. Wasserstein distance computes valid energy distance between two persistence diagrams
   6. Bottleneck distance computes valid supremum distance between two persistence diagrams
   7. std::jthread parallel infrastructure enables cooperative cancellation of long-running computations
-**Plans**: TBD
+**Plans**: 3 plans
+**Plan list**:
+- [ ] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
+- [ ] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
+- [ ] 01-03-PLAN.md — Test infrastructure + ABI stability verification
 
 ### Phase 5: Domain API and Polish
 **Goal**: Users can perform shape recognition, feature extraction, and mesh analysis through clean domain-specific APIs
@@ -77,7 +93,11 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
   2. feature_extraction.hpp provides API for extracting TDA-based features suitable for ML pipelines
   3. mesh_analysis.hpp provides API for analyzing mesh quality through topological lens
   4. CMake install targets successfully export library for system-wide deployment and find_package() consumption
-**Plans**: TBD
+**Plans**: 3 plans
+**Plan list**:
+- [ ] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
+- [ ] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
+- [ ] 01-03-PLAN.md — Test infrastructure + ABI stability verification
 
 ## Progress
 

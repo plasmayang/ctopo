@@ -58,3 +58,18 @@ add_executable(test_lower_star test_lower_star.cpp)
 target_link_libraries(test_lower_star PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
 target_include_directories(test_lower_star PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 catch_discover_tests(test_lower_star)
+
+add_executable(test_ph_ripser test_ph_ripser.cpp)
+target_link_libraries(test_ph_ripser PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
+target_include_directories(test_ph_ripser PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+catch_discover_tests(test_ph_ripser)
+
+add_executable(test_persistence_diagram test_persistence_diagram.cpp)
+target_link_libraries(test_persistence_diagram PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
+target_include_directories(test_persistence_diagram PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+catch_discover_tests(test_persistence_diagram)
+
+add_executable(test_ripser_validation test_ripser_validation.cpp)
+target_link_libraries(test_ripser_validation PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
+target_include_directories(test_ripser_validation PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+catch_discover_tests(test_ripser_validation)

@@ -312,17 +312,11 @@ T lower_star_filtration(const std::vector<uint32_t>& vertices,
 | A2 | CSR-style sparse boundary matrix is sufficient for 0D/1D PH | CORE-04 | May need PHAT's brick optimization for higher dimensions later |
 | A3 | Squared distance avoids sqrt and provides sufficient precision | CORE-01, CORE-02 | Numerical precision edge cases may require sqrt with tolerance |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Ripser test data format:** What specific test inputs should we use for CORE-07 validation?
-   - Recommendation: Use Ripser's built-in test cases (sphere, torus samples) as ground truth
-
-2. **CMake test framework selection:** doctest vs gtest?
-   - Recommendation: doctest (header-only, lighter) vs gtest (more established)
-   - Decision needed before Wave 0
-
-3. **SimplexTree iteration efficiency:** vector of vectors vs flat vector with dimension offsets?
-   - Recommendation: vector of vectors for simplicity; optimize later if profiling shows bottleneck
+1. **Ripser test data format:** Use Ripser's standard test cases (sphere/house samples) as ground truth; sphere (1 H1 pair) as minimal validation
+2. **CMake test framework:** Catch2 already established in Phase 1 — continue using Catch2
+3. **SimplexTree iteration:** vector of vectors for simplicity; optimize later if profiling shows bottleneck
 
 ## Confidence Assessment
 

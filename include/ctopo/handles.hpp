@@ -7,8 +7,12 @@
 
 #include <memory>
 #include <cstddef>
+#include <cstdint>
+#include <span>
 #include <vector>
 #include <utility>
+
+#include "ctopo/storage/persistence_diagram.hpp"
 
 namespace ctopo::v1 {
 
@@ -47,6 +51,9 @@ namespace ctopo::v1 {
 
         // Query interface per HomologyEngineConcept
         std::vector<std::pair<double, double>> get_persistence_pairs() const;
+
+        // get_by_dimension — pairs of a specific homology dimension
+        std::span<const PersistenceDiagram::Entry> get_by_dimension(uint8_t dim) const;
 
         // Internal access
         diagram_handle_impl& impl() const;

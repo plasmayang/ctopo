@@ -24,12 +24,27 @@ namespace ctopo::v1 {
             // Pre-allocate dimension index for up to dim 10 (expand as needed)
             by_dimension_.resize(10);
         }
+
+        PersistenceDiagramImpl(const PersistenceDiagramImpl& other)
+            : pairs_(other.pairs_),
+              by_dimension_(other.by_dimension_),
+              mr_(other.mr_) {}
     };
 
     // PersistenceDiagram public API implementation
 
     inline PersistenceDiagram::PersistenceDiagram(std::pmr::memory_resource* mr)
         : pImpl_(std::make_unique<PersistenceDiagramImpl>(mr)) {}
+
+    inline PersistenceDiagram::PersistenceDiagram(const PersistenceDiagram& other)
+        : pImpl_(std::make_unique<PersistenceDiagramImpl>(*other.pImpl_)) {}
+
+    inline PersistenceDiagram& PersistenceDiagram::operator=(const PersistenceDiagram& other) {
+        if (this != &other) {
+            pImpl_ = std::make_unique<PersistenceDiagramImpl>(*other.pImpl_);
+        }
+        return *this;
+    }
 
     inline void PersistenceDiagram::add_pair(double birth, double death, uint8_t dimension) {
         auto* impl = pImpl_.get();

@@ -26,9 +26,15 @@ namespace ctopo::v1 {
         void set_tree(SimplexTree<double>* t) { tree_ = t; }
     };
 
-    // diagram_handle_impl — forward declared, minimal stub
+    // diagram_handle_impl — wraps PersistenceDiagram to preserve dimension metadata
     struct diagram_handle_impl {
-        std::vector<std::pair<double, double>> pairs_;
+        PersistenceDiagram diagram_;
+
+        explicit diagram_handle_impl(std::pmr::memory_resource* mr = nullptr)
+            : diagram_(mr ? mr : default_memory_resource()) {}
+
+        diagram_handle_impl(const diagram_handle_impl& other)
+            : diagram_(other.diagram_) {}
     };
 
     // filtration_handle implementation
@@ -47,8 +53,8 @@ namespace ctopo::v1 {
     filtration_handle_impl& filtration_handle::impl() const { return *pImpl_; }
 
     // diagram_handle implementation
-    diagram_handle::diagram_handle(std::pmr::memory_resource*)
-        : pImpl_(std::make_unique<diagram_handle_impl>()) {}
+    diagram_handle::diagram_handle(std::pmr::memory_resource* mr)
+        : pImpl_(std::make_unique<diagram_handle_impl>(mr)) {}
     diagram_handle::diagram_handle(const diagram_handle& other)
         : pImpl_(std::make_unique<diagram_handle_impl>(*other.pImpl_)) {}
     diagram_handle& diagram_handle::operator=(const diagram_handle& other) {
@@ -58,8 +64,12 @@ namespace ctopo::v1 {
     diagram_handle::~diagram_handle() = default;
 
     std::vector<std::pair<double, double>> diagram_handle::get_persistence_pairs() const {
-        return pImpl_->pairs_;
+        return pImpl_->diagram_.get_persistence_pairs();
     }
     diagram_handle_impl& diagram_handle::impl() const { return *pImpl_; }
+
+    std::span<const PersistenceDiagram::Entry> diagram_handle::get_by_dimension(uint8_t dim) const {
+        return pImpl_->diagram_.get_by_dimension(dim);
+    }
 
 } // namespace ctopo::v1

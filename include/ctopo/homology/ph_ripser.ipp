@@ -19,7 +19,6 @@ namespace ctopo::v1 {
     struct PHEngineRipserImpl {
         std::pmr::memory_resource* mr_;
         std::vector<RipserPair> pairs_;
-        std::vector<std::pair<double, double>> persistence_pairs_;
         static constexpr double epsilon = 1e-6;
 
         explicit PHEngineRipserImpl(std::pmr::memory_resource* mr)
@@ -205,21 +204,30 @@ namespace ctopo::v1 {
 
         diagram_handle compute_homology_internal(const filtration_handle& filt) {
             pairs_.clear();
-            persistence_pairs_.clear();
 
             auto& h = filt.impl();
             SimplexTree<T>* tree = h.tree_;
             if (!tree) return diagram_handle(mr_);
 
-            compute_H0(tree, pairs_);
-            compute_H1(tree, pairs_);
+            // Create PersistenceDiagram to collect pairs with dimension
+            PersistenceDiagram diagram(mr_);
 
+            compute_H0(tree, pairs_);
+            // Add H0 pairs with dimension=0
             for (auto& p : pairs_) {
-                persistence_pairs_.push_back({p.birth_value, p.death_value});
+                diagram.add_pair(p.birth_value, p.death_value, 0);
+            }
+
+            pairs_.clear();
+            compute_H1(tree, pairs_);
+            // Add H1 pairs with dimension=1
+            for (auto& p : pairs_) {
+                diagram.add_pair(p.birth_value, p.death_value, 1);
             }
 
             auto result = diagram_handle(mr_);
-            result.impl().pairs_ = persistence_pairs_;
+            // Copy diagram into result's diagram_handle_impl
+            result.impl().diagram_ = std::move(diagram);
             return result;
         }
     };
@@ -235,7 +243,9 @@ namespace ctopo::v1 {
 
     template<typename T>
     std::vector<std::pair<double, double>> PHEngineRipser<T>::get_persistence_pairs() const {
-        return pImpl_->persistence_pairs_;
+        // Note: PHEngineRipser keeps no diagram state between calls
+        // Clients should call compute_homology() and use the returned diagram_handle
+        return {};
     }
 
 } // namespace ctopo::v1

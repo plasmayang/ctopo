@@ -34,6 +34,12 @@ namespace ctopo::v1 {
         // mr = optional memory resource for allocations
         explicit PersistenceDiagram(std::pmr::memory_resource* mr = nullptr);
 
+        // Copy constructor (deep copy of impl)
+        PersistenceDiagram(const PersistenceDiagram& other);
+
+        // Copy assignment (deep copy of impl)
+        PersistenceDiagram& operator=(const PersistenceDiagram& other);
+
         // add_pair — add a persistence pair with dimension
         void add_pair(double birth, double death, uint8_t dimension);
 

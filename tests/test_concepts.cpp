@@ -1,5 +1,5 @@
 #define CATCH_CONFIG_MAIN
-#include <catch2/catch.hpp>
+#include <catch2/catch_all.hpp>
 #include "ctopo/ctopo.hpp"
 #include <vector>
 #include <type_traits>

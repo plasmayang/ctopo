@@ -22,19 +22,29 @@ include(${catch2_SOURCE_DIR}/extras/Catch.cmake)
 
 # Test executables
 add_executable(test_concepts test_concepts.cpp)
-target_link_libraries(test_concepts PRIVATE Catch2::Catch2 ctopo::ctopo)
+target_link_libraries(test_concepts PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
 target_include_directories(test_concepts PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 
 add_executable(test_handles test_handles.cpp)
-target_link_libraries(test_handles PRIVATE Catch2::Catch2 ctopo::ctopo)
+target_link_libraries(test_handles PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
 target_include_directories(test_handles PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 
 add_executable(test_memory test_memory.cpp)
-target_link_libraries(test_memory PRIVATE Catch2::Catch2 ctopo::ctopo)
+target_link_libraries(test_memory PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
 target_include_directories(test_memory PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+
+add_executable(test_simplex_tree test_simplex_tree.cpp)
+target_link_libraries(test_simplex_tree PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
+target_include_directories(test_simplex_tree PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+
+add_executable(test_boundary_matrix test_boundary_matrix.cpp)
+target_link_libraries(test_boundary_matrix PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
+target_include_directories(test_boundary_matrix PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 
 # Register tests with CTest
 include(CTest)
 catch_discover_tests(test_concepts)
 catch_discover_tests(test_handles)
 catch_discover_tests(test_memory)
+catch_discover_tests(test_simplex_tree)
+catch_discover_tests(test_boundary_matrix)

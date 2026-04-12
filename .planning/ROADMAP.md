@@ -6,7 +6,7 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
 
 ## Phases
 
-- [ ] **Phase 1: Foundation and ABI Stability** - Core types, concepts, opaque handles, CMake INTERFACE library, OCCT find_package integration
+- [x] **Phase 1: Foundation and ABI Stability** - Core types, concepts, opaque handles, CMake INTERFACE library, OCCT find_package integration (completed 2026-04-12)
 - [ ] **Phase 2: Core Algorithm — Correctness First** - VietorisRips/LowerStar filtration, SimplexTree, sparse BoundaryMatrix, PHEngineRipser, PersistenceDiagram output
 - [ ] **Phase 3: Runtime Dispatch and OCCT Integration** - std::variant dispatcher, OCCT adapter (BRep to point cloud), OCCT mesh demo
 - [ ] **Phase 4: Extended Capabilities** - Cubical/Cech/Alpha filtrations, alternative homology engines, Wasserstein/Bottleneck distances
@@ -28,16 +28,16 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
   7. ABI stability verified: symbols export consistently across different compile flags (debug/release, -fPIC variations)
 **Plans**: 3 plans
 **Plan list**:
-- [ ] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
-- [ ] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
-- [ ] 01-03-PLAN.md — Test infrastructure + ABI stability verification
+- [x] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
+- [x] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
+- [x] 01-03-PLAN.md — Test infrastructure + ABI stability verification
 
 ### Phase 2: Core Algorithm — Correctness First
 **Goal**: Users can compute valid 0D/1D persistent homology from point cloud or mesh data with results validated against Ripser
 **Depends on**: Phase 1
 **Requirements**: CORE-01, CORE-02, CORE-03, CORE-04, CORE-05, CORE-06, CORE-07, QUAL-01, QUAL-02
 **Success Criteria** (what must be TRUE):
-  1. VietorisRips filtration computes correct birth values for all simplices in a point cloud, verifiable against known test cases
+  1. VietarisRips filtration computes correct birth values for all simplices in a point cloud, verifiable against known test cases
   2. Lower-star filtration produces geometrically meaningful results for CAD mesh data (vertex function extends to edges/faces by lower envelope)
   3. SimplexTree correctly represents simplicial complex with vertex indices, edge connectivity, and face adjacencies accessible
   4. BoundaryMatrix uses sparse storage (CSR-style) avoiding O(n^2) dense explosion for complexes with >10K simplices
@@ -46,9 +46,9 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
   7. Unit tests pass for core algorithm correctness, and memory sanitizers (asan/msan) report zero leaks
 **Plans**: 3 plans
 **Plan list**:
-- [ ] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
-- [ ] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
-- [ ] 01-03-PLAN.md — Test infrastructure + ABI stability verification
+- [ ] 02-01-PLAN.md — Core storage infrastructure (SimplexTree + BoundaryMatrix)
+- [ ] 02-02-PLAN.md — Filtration implementations (VietorisRips + LowerStar)
+- [ ] 02-03-PLAN.md — PH engine + persistence diagram + Ripser validation
 
 ### Phase 3: Runtime Dispatch and OCCT Integration
 **Goal**: Users benefit from automatic algorithm selection and can analyze OCCT BRep geometry end-to-end
@@ -62,9 +62,9 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
   5. OCCT find_package integration works in consumer projects with correct target linkage
 **Plans**: 3 plans
 **Plan list**:
-- [ ] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
-- [ ] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
-- [ ] 01-03-PLAN.md — Test infrastructure + ABI stability verification
+- [ ] 03-01-PLAN.md — TBD (not yet planned)
+- [ ] 03-02-PLAN.md — TBD (not yet planned)
+- [ ] 03-03-PLAN.md — TBD (not yet planned)
 
 ### Phase 4: Extended Capabilities
 **Goal**: Users can leverage advanced filtrations, alternative homology engines, and diagram distance metrics for sophisticated analysis
@@ -73,16 +73,16 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
 **Success Criteria** (what must be TRUE):
   1. Cubical filtration correctly processes voxel/grid data (cell-by-cell filtration assignment)
   2. Cech filtration produces correct results for point sets (cover-based filtration)
-  3. Alpha Complex filtration preserves mesh geometry better than Vietoris-Rips for CAx workflows
+  3. Alpha Complex filtration preserves mesh geometry better than Vietaris-Rips for CAx workflows
   4. Alternative homology engines (PHEngineMatrix, PHEngineMorse) produce results matching PHEngineRipser baseline
   5. Wasserstein distance computes valid energy distance between two persistence diagrams
   6. Bottleneck distance computes valid supremum distance between two persistence diagrams
   7. std::jthread parallel infrastructure enables cooperative cancellation of long-running computations
 **Plans**: 3 plans
 **Plan list**:
-- [ ] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
-- [ ] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
-- [ ] 01-03-PLAN.md — Test infrastructure + ABI stability verification
+- [ ] 04-01-PLAN.md — TBD (not yet planned)
+- [ ] 04-02-PLAN.md — TBD (not yet planned)
+- [ ] 04-03-PLAN.md — TBD (not yet planned)
 
 ### Phase 5: Domain API and Polish
 **Goal**: Users can perform shape recognition, feature extraction, and mesh analysis through clean domain-specific APIs
@@ -95,16 +95,16 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
   4. CMake install targets successfully export library for system-wide deployment and find_package() consumption
 **Plans**: 3 plans
 **Plan list**:
-- [ ] 01-01-PLAN.md — Core types, concepts, handles, memory infrastructure
-- [ ] 01-02-PLAN.md — CMake INTERFACE library + OCCT adapter skeleton
-- [ ] 01-03-PLAN.md — Test infrastructure + ABI stability verification
+- [ ] 05-01-PLAN.md — TBD (not yet planned)
+- [ ] 05-02-PLAN.md — TBD (not yet planned)
+- [ ] 05-03-PLAN.md — TBD (not yet planned)
 
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/7 | Not started | - |
-| 2. Core Algorithm | 0/7 | Not started | - |
-| 3. Runtime Dispatch | 0/5 | Not started | - |
-| 4. Extended Capabilities | 0/7 | Not started | - |
-| 5. Domain API | 0/4 | Not started | - |
+| 1. Foundation | 3/3 | Complete    | 2026-04-12 |
+| 2. Core Algorithm | 0/3 | Not started | - |
+| 3. Runtime Dispatch | 0/3 | Not started | - |
+| 4. Extended Capabilities | 0/3 | Not started | - |
+| 5. Domain API | 0/3 | Not started | - |

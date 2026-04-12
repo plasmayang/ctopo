@@ -23,5 +23,3 @@ namespace ctopo {
         // ctopo::X is synonymous with ctopo::v1::X
     }
 }
-
-#endif // CTEOPO_CTOPO_HPP

@@ -44,11 +44,15 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
   5. PHEngineRipser computes 0D and 1D persistence pairs matching Ripser output within numerical tolerance (epsilon < 1e-6)
   6. PersistenceDiagram outputs birth-death pairs with dimension metadata in standard format
   7. Unit tests pass for core algorithm correctness, and memory sanitizers (asan/msan) report zero leaks
-**Plans**: 3 plans
+**Plans**: 7 plans (gap-closure: 4 additional plans)
 **Plan list**:
-- [ ] 02-01-PLAN.md — Core storage infrastructure (SimplexTree + BoundaryMatrix)
-- [ ] 02-02-PLAN.md — Filtration implementations (VietorisRips + LowerStar)
-- [ ] 02-03-PLAN.md — PH engine + persistence diagram + Ripser validation
+- [x] 02-01-PLAN.md — Core storage infrastructure (SimplexTree + BoundaryMatrix)
+- [x] 02-02-PLAN.md — Filtration implementations (VietorisRips + LowerStar)
+- [x] 02-03-PLAN.md — PH engine + persistence diagram + Ripser validation
+- [ ] 02-04-PLAN.md — Gap-closure: Fix PHEngineRipser H1 algorithm (CORE-05, CORE-07)
+- [ ] 02-05-PLAN.md — Gap-closure: Fix diagram_handle PersistenceDiagram wrapper (CORE-06)
+- [ ] 02-06-PLAN.md — Gap-closure: ASAN/UBSAN verification (QUAL-02)
+- [ ] 02-07-PLAN.md — Gap-closure: LowerStar FiltrationConcept clarification (CORE-02)
 
 ### Phase 3: Runtime Dispatch and OCCT Integration
 **Goal**: Users benefit from automatic algorithm selection and can analyze OCCT BRep geometry end-to-end
@@ -104,7 +108,7 @@ This roadmap delivers a header-only C++20 TDA library for CAx kernel integration
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete    | 2026-04-12 |
-| 2. Core Algorithm | 0/3 | Not started | - |
+| 2. Core Algorithm | 3/7 | In progress (gap-closure) | - |
 | 3. Runtime Dispatch | 0/3 | Not started | - |
 | 4. Extended Capabilities | 0/3 | Not started | - |
 | 5. Domain API | 0/3 | Not started | - |

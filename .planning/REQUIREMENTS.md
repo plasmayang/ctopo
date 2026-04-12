@@ -102,6 +102,8 @@
 | FOUND-05 | Phase 1 | Pending |
 | FOUND-06 | Phase 1 | Pending |
 | FOUND-07 | Phase 1 | Pending |
+| OCCT-03 | Phase 1 | Pending |
+| QUAL-03 | Phase 1 | Pending |
 | CORE-01 | Phase 2 | Pending |
 | CORE-02 | Phase 2 | Pending |
 | CORE-03 | Phase 2 | Pending |
@@ -109,9 +111,13 @@
 | CORE-05 | Phase 2 | Pending |
 | CORE-06 | Phase 2 | Pending |
 | CORE-07 | Phase 2 | Pending |
+| QUAL-01 | Phase 2 | Pending |
+| QUAL-02 | Phase 2 | Pending |
 | DISP-01 | Phase 3 | Pending |
 | DISP-02 | Phase 3 | Pending |
 | DISP-03 | Phase 3 | Pending |
+| OCCT-01 | Phase 3 | Pending |
+| OCCT-02 | Phase 3 | Pending |
 | DISP-04 | Phase 4 | Pending |
 | DISP-05 | Phase 4 | Pending |
 | EXT-01 | Phase 4 | Pending |
@@ -120,22 +126,16 @@
 | EXT-04 | Phase 4 | Pending |
 | EXT-05 | Phase 4 | Pending |
 | EXT-06 | Phase 4 | Pending |
-| OCCT-01 | Phase 3 | Pending |
-| OCCT-02 | Phase 3 | Pending |
-| OCCT-03 | Phase 1 | Pending |
 | DOM-01 | Phase 5 | Pending |
 | DOM-02 | Phase 5 | Pending |
 | DOM-03 | Phase 5 | Pending |
 | DOM-04 | Phase 5 | Pending |
-| QUAL-01 | Phase 2 | Pending |
-| QUAL-02 | Phase 2 | Pending |
-| QUAL-03 | Phase 1 | Pending |
 
 **Coverage:**
-- v1 requirements: 34 total
-- Mapped to phases: 34
-- Unmapped: 0 ✓
+- v1 requirements: 35 total
+- Mapped to phases: 35
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-04-12*
-*Last updated: 2026-04-12 after research synthesis*
+*Last updated: 2026-04-12 after roadmap creation*

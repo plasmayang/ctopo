@@ -15,6 +15,7 @@ FetchContent_Declare(
   GIT_TAG v3.4.0
 )
 FetchContent_MakeAvailable(catch2)
+include(${catch2_SOURCE_DIR}/extras/Catch.cmake)
 
 # Create a helper header that aggregates all ctopo includes for tests
 # This is tests/ctopo_test_helpers.hpp — created in next task

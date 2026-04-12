@@ -1,5 +1,6 @@
 #pragma once
 #include "ctopo/kernel/occt/occt_fwd.hpp"
+#include "ctopo/kernel/occt/occt_adapter.hpp"
 #include <vector>
 
 namespace ctopo::v1::kernel {

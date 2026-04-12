@@ -73,15 +73,26 @@ namespace ctopo::v1 {
             }
         }
 
-        // Standard PH reduction:
-        // For each column in order, reduce until no more matches.
-        // After reduction:
-        //   - If column is empty: cycle was transient, no pair
-        //   - If column survives: record ONE pair (birth at pivot's filtration, death at column's filtration)
+        // Standard PH reduction with clearing (Ripser-style sparse reduction):
+        // For each column j in order of increasing filtration value:
+        //   1. If column j is empty: continue (skip)
+        //   2. Reduce column j by prior columns:
+        //      - Find pivot = leftmost (smallest row index) nonzero entry in column j
+        //      - While pivot exists in some prior column pc:
+        //        - Add column pc to column j (F2 addition = XOR)
+        //        - Find new pivot in column j
+        //   3. If column j is empty after reduction: no pair (transient cycle)
+        //   4. Else: pivot found at row r
+        //      - Record pair (birth_filtration=r's filtration, death_filtration=j's filtration) with dim=1
+        //      - For every prior column pc where column pc has pivot at row r:
+        //        - Add column j to column pc (clearing pivot r from pc)
+        //      - Mark column j as zero (already paired)
         void compute_H1(SimplexTree<T>* tree, std::vector<RipserPair>& pairs) {
             std::size_t n = tree->get_simplex_count();
             if (n == 0) return;
 
+            // Build boundary matrix columns
+            // For each edge (dim 1 simplex), column has entries for its 2 boundary vertices
             std::vector<std::vector<std::pair<simplex_id_t, double>>> columns(n);
             std::vector<double> col_filt(n);
 
@@ -90,78 +101,105 @@ namespace ctopo::v1 {
                 if (tree->get_simplex_dimension(col) == 1) {
                     auto verts = tree->get_simplex_vertices(col);
                     if (verts.size() == 2) {
+                        // Boundary of edge (v0,v1) is {v0, v1}
                         columns[col] = {{verts[0], 1.0}, {verts[1], 1.0}};
                     }
                 }
             }
 
+            // Get order: columns sorted by filtration value ascending
             std::vector<simplex_id_t> order(n);
             std::iota(order.begin(), order.end(), 0);
             std::sort(order.begin(), order.end(),
-                     [&col_filt](simplex_id_t a, simplex_id_t b) { return col_filt[a] < col_filt[b]; });
+                      [&col_filt](simplex_id_t a, simplex_id_t b) {
+                          if (col_filt[a] == col_filt[b]) return a < b;
+                          return col_filt[a] < col_filt[b];
+                      });
 
+            // Track which columns are already paired/zero
             std::vector<bool> is_zero(n, false);
 
-            for (simplex_id_t col_idx : order) {
-                if (tree->get_simplex_dimension(col_idx) != 1) continue;
-                if (is_zero[col_idx]) continue;
-                if (columns[col_idx].empty()) continue;
+            // For each column j in order
+            for (simplex_id_t j : order) {
+                if (tree->get_simplex_dimension(j) != 1) continue;
+                if (is_zero[j]) continue;
+                if (columns[j].empty()) continue;
 
-                auto& column = columns[col_idx];
-
-                // Reduce until no more matches
+                // Step 1: Reduce column j against prior columns
+                // Find pivot in column j, if it exists in prior column, add prior to j
                 bool reduced = true;
-                while (reduced && !column.empty()) {
+                while (reduced && !columns[j].empty()) {
                     reduced = false;
-                    simplex_id_t pivot = column[0].first;
+                    simplex_id_t pivot_row = columns[j][0].first; // Leftmost (smallest row index)
 
+                    // Search prior columns for one with same pivot
                     for (simplex_id_t pc : order) {
-                        if (pc == col_idx) break;
+                        if (pc == j) break;  // Only look at prior columns
                         if (is_zero[pc]) continue;
                         if (columns[pc].empty()) continue;
 
-                        if (columns[pc][0].first == pivot) {
-                            // Reduce column by pc (F2 addition)
-                            for (auto [r, v] : columns[pc]) {
-                                auto it = std::find_if(column.begin(), column.end(),
-                                    [r](auto& e){ return e.first == r; });
-                                if (it != column.end()) column.erase(it);
-                                else column.push_back({r, v});
+                        if (columns[pc][0].first == pivot_row) {
+                            // Reduce: add column pc to column j (F2 = XOR)
+                            // For each entry in pc, toggle in j
+                            for (auto [row, val] : columns[pc]) {
+                                auto it = std::find_if(columns[j].begin(), columns[j].end(),
+                                    [row](auto& e){ return e.first == row; });
+                                if (it != columns[j].end()) {
+                                    columns[j].erase(it);
+                                } else {
+                                    columns[j].push_back({row, val});
+                                }
                             }
-                            std::sort(column.begin(), column.end(),
+                            // Sort j to maintain leftmost invariant
+                            std::sort(columns[j].begin(), columns[j].end(),
                                 [](auto& a, auto& b){ return a.first < b.first; });
-
-                            // Zap pc
-                            columns[pc].clear();
-                            is_zero[pc] = true;
                             reduced = true;
-                            break;
+                            break;  // Restart with new column j
                         }
                     }
                 }
 
-                // After all reduction: if column is empty, no pair (cycle was transient)
-                // If column survived, record ONE pair
-                if (column.empty()) continue;
+                // Step 2: If column j is empty after reduction, no pair (transient)
+                if (columns[j].empty()) continue;
 
-                simplex_id_t pivot_row = column[0].first;
-                double birth_val = col_filt[pivot_row];
-                double death_val = col_filt[col_idx];
+                // Step 3: Column j has pivot at pivot_row - record pair
+                simplex_id_t pivot_row = columns[j][0].first;
+                // KEY FIX: Use tree->get_filtration_value(pivot_row) NOT col_filt[pivot_row]
+                // pivot_row is a simplex_id (vertex index), col_filt[pivot_row] gives column filtration
+                // For a vertex (dim 0), birth filtration is 0. For an edge, it's the edge weight.
+                double birth_val = tree->get_filtration_value(pivot_row);
+                double death_val = col_filt[j];  // Column j's filtration = death
 
                 if (death_val > birth_val) {
-                    pairs.push_back({pivot_row, col_idx, birth_val, death_val, 1});
+                    pairs.push_back({pivot_row, j, birth_val, death_val, 1});
                 }
 
-                // Zap pivot row in all other columns
-                for (simplex_id_t other : order) {
-                    if (other == col_idx) continue;
-                    if (columns[other].empty()) continue;
-                    auto& oth = columns[other];
-                    oth.erase(
-                        std::remove_if(oth.begin(), oth.end(),
-                            [pivot_row](auto& e){ return e.first == pivot_row; }),
-                        oth.end());
+                // Step 4: Clearing optimization - add column j to all prior columns with same pivot
+                for (simplex_id_t pc : order) {
+                    if (pc == j) break;
+                    if (is_zero[pc]) continue;
+                    if (columns[pc].empty()) continue;
+                    if (columns[pc][0].first == pivot_row) {
+                        // Add column j to column pc (F2)
+                        for (auto [row, val] : columns[j]) {
+                            auto it = std::find_if(columns[pc].begin(), columns[pc].end(),
+                                [row](auto& e){ return e.first == row; });
+                            if (it != columns[pc].end()) {
+                                columns[pc].erase(it);
+                            } else {
+                                columns[pc].push_back({row, val});
+                            }
+                        }
+                        std::sort(columns[pc].begin(), columns[pc].end(),
+                            [](auto& a, auto& b){ return a.first < b.first; });
+                        if (columns[pc].empty()) {
+                            is_zero[pc] = true;
+                        }
+                    }
                 }
+
+                // Mark column j as zero (paired)
+                is_zero[j] = true;
             }
         }
 

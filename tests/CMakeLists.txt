@@ -48,3 +48,13 @@ catch_discover_tests(test_handles)
 catch_discover_tests(test_memory)
 catch_discover_tests(test_simplex_tree)
 catch_discover_tests(test_boundary_matrix)
+
+add_executable(test_vietoris_rips test_vietoris_rips.cpp)
+target_link_libraries(test_vietoris_rips PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
+target_include_directories(test_vietoris_rips PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+catch_discover_tests(test_vietoris_rips)
+
+add_executable(test_lower_star test_lower_star.cpp)
+target_link_libraries(test_lower_star PRIVATE Catch2::Catch2WithMain ctopo::ctopo)
+target_include_directories(test_lower_star PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+catch_discover_tests(test_lower_star)

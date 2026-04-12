@@ -11,8 +11,12 @@
 // Core types and concepts (no external dependencies)
 #include "ctopo/types.hpp"
 #include "ctopo/concepts.hpp"
-#include "ctopo/handles.hpp"
 #include "ctopo/memory.hpp"
+
+// Storage and filtration (depends on handles for handles.hpp)
+// Must be before handles.hpp to break circular dependency in handles.ipp
+#include "ctopo/storage/simplex_tree.hpp"
+#include "ctopo/handles.hpp"
 
 // Implementation helpers
 #include "ctopo/detail/pimpl.hpp"

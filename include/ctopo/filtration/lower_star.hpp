@@ -25,7 +25,9 @@ namespace ctopo::v1 {
     // LowerStar — lower-star filtration for CAD mesh data
     // Extends vertex scalar field to simplices via lower envelope (max of vertex values)
     // Per D-11: geometrically meaningful for CAD mesh analysis
-    // Per CORE-02: implements FiltrationConcept
+    // Per CORE-02: produces valid filtration_handle with geometrically meaningful
+    // max-vertex extension for CAD mesh data (NOT FiltrationConcept compliant due to
+    // compute_filtration signature requiring vertex_values parameter)
     template<typename T = double>
     class LowerStar {
     public:
@@ -55,10 +57,20 @@ namespace ctopo::v1 {
         std::unique_ptr<LowerStarImpl> pImpl_;
     };
 
-    // Note: LowerStar does NOT satisfy FiltrationConcept directly because
-    // compute_filtration requires vertex_values parameter (CAD mesh scalar field).
-    // It shares the same query interface (get_simplex_count, get_filtration_value)
-    // but the construction API differs from the pure point-cloud FiltrationConcept.
+    // NOTE: LowerStar does NOT satisfy FiltrationConcept as currently defined.
+    // FiltrationConcept.compute_filtration(points) takes ONE argument, but LowerStar's
+    // compute_filtration requires TWO arguments: (points, vertex_values) because
+    // CAD mesh scalar field data is essential input, not optional.
+    //
+    // However, CORE-02 IS satisfied: LowerStar produces a VALID filtration_handle
+    // with correct max-vertex extension (face enters at max of its vertex values).
+    // The query interface (get_simplex_count, get_filtration_value) matches
+    // FiltrationConcept, but the construction API is fundamentally different.
+    //
+    // If strict FiltrationConcept compliance is required for LowerStar, the concept
+    // would need redesign to support optional additional parameters (vertex_values).
+    // For now, LowerStar is a separate concept ("MeshFiltration" or similar) that
+    // happens to produce the same handle type.
 
 } // namespace ctopo::v1
 

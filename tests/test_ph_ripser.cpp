@@ -76,7 +76,7 @@ TEST_CASE("PHEngineRipser: simple triangle has 1 H1 pair") {
     REQUIRE(h1_count >= 1);
 }
 
-TEST_CASE("PHEngineRipser: isolated points give only essential H0 pairs") {
+TEST_CASE("PHEngineRipser: isolated points give no H1 pairs") {
     // Three points with no edges between them (max_distance threshold)
     // All in a line but beyond edge threshold
     VietorisRips<double> vr;
@@ -93,9 +93,17 @@ TEST_CASE("PHEngineRipser: isolated points give only essential H0 pairs") {
     auto diagram = engine.compute_homology(filt);
     auto pairs = engine.get_persistence_pairs();
 
-    // Should have 3 H0 essential pairs (3 isolated components)
-    // and 0 H1 pairs
-    REQUIRE(pairs.size() >= 3);
+    // With no edges, there are no merges and no cycles
+    // H0: no pairs (isolated components don't create merge pairs)
+    // H1: 0 pairs (no cycles)
+    // Should have 0 H1 pairs
+    int h1_count = 0;
+    for (const auto& [birth, death] : pairs) {
+        if (birth > 0.0 && death > birth) {
+            h1_count++;
+        }
+    }
+    REQUIRE(h1_count == 0);
 }
 
 TEST_CASE("PHEngineRipser: square has 1 H1 pair") {

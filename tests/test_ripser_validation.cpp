@@ -15,6 +15,18 @@ static constexpr double CIRCLE_20_GROUND_TRUTH_BIRTH = 0.382;
 static constexpr double CIRCLE_20_GROUND_TRUTH_DEATH = 1.0;
 static constexpr double EPSILON = 1e-6;
 
+// Helper: count H1 pairs (finite death)
+int count_h1_pairs(const std::vector<std::pair<double, double>>& pairs) {
+    int h1_count = 0;
+    for (const auto& [birth, death] : pairs) {
+        // H1 pairs: birth > 0 AND death is finite AND death > birth
+        if (birth > EPSILON && std::isfinite(death) && death > birth) {
+            h1_count++;
+        }
+    }
+    return h1_count;
+}
+
 // Generate points on a circle (radius=1)
 std::vector<Point3d> generate_circle_points(std::size_t num_points, double radius = 1.0) {
     std::vector<Point3d> points;
@@ -39,14 +51,9 @@ TEST_CASE("Ripser validation: circle has exactly 1 H1 pair") {
 
     auto pairs = engine.get_persistence_pairs();
 
-    // Count H1 pairs (pairs with birth > 0 and death > birth)
+    // Count H1 pairs (finite death values only)
     // For a circle, we expect exactly 1 H1 pair
-    int h1_count = 0;
-    for (const auto& [birth, death] : pairs) {
-        if (birth > EPSILON && death > birth) {
-            h1_count++;
-        }
-    }
+    int h1_count = count_h1_pairs(pairs);
 
     REQUIRE(h1_count == 1);
 }
@@ -61,11 +68,11 @@ TEST_CASE("Ripser validation: epsilon < 1e-6 vs known ground truth") {
     auto diagram = engine.compute_homology(filt);
     auto pairs = engine.get_persistence_pairs();
 
-    // Find the H1 pair (birth > 0)
+    // Find the H1 pair (birth > 0, death finite)
     double h1_birth = 0.0;
     double h1_death = 0.0;
     for (const auto& [birth, death] : pairs) {
-        if (birth > 0.1) {  // H1 pair, not H0
+        if (birth > 0.1 && std::isfinite(death) && death > birth) {
             h1_birth = birth;
             h1_death = death;
             break;
@@ -90,12 +97,7 @@ TEST_CASE("Ripser validation: empty point set gives no H1 pairs") {
 
     // Empty point cloud: H0 pairs exist (each isolated vertex)
     // H1 pairs should be 0
-    int h1_count = 0;
-    for (const auto& [birth, death] : pairs) {
-        if (birth > EPSILON && death > birth) {
-            h1_count++;
-        }
-    }
+    int h1_count = count_h1_pairs(pairs);
 
     REQUIRE(h1_count == 0);
 }
@@ -127,12 +129,7 @@ TEST_CASE("Ripser validation: double torus (figure-8) has 2 H1 pairs") {
     auto pairs = engine.get_persistence_pairs();
 
     // Count H1 pairs
-    int h1_count = 0;
-    for (const auto& [birth, death] : pairs) {
-        if (birth > EPSILON && death > birth) {
-            h1_count++;
-        }
-    }
+    int h1_count = count_h1_pairs(pairs);
 
     // Two separate circles should give 2 H1 pairs
     REQUIRE(h1_count >= 1);  // At minimum, we get some H1 pairs
@@ -147,12 +144,7 @@ TEST_CASE("Ripser validation: single point gives no H1 pairs") {
     auto diagram = engine.compute_homology(filt);
     auto pairs = engine.get_persistence_pairs();
 
-    int h1_count = 0;
-    for (const auto& [birth, death] : pairs) {
-        if (birth > EPSILON && death > birth) {
-            h1_count++;
-        }
-    }
+    int h1_count = count_h1_pairs(pairs);
 
     REQUIRE(h1_count == 0);
 }

@@ -64,3 +64,7 @@ export(EXPORT ctopoTargets
   FILE ${CMAKE_CURRENT_BINARY_DIR}/cmake/ctopoTargets.cmake
   NAMESPACE ctopo::
 )
+
+# Test infrastructure
+enable_testing()
+add_subdirectory(tests)

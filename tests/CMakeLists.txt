@@ -1,0 +1,39 @@
+cmake_minimum_required(VERSION 3.21)
+
+# Test project — links against ctopo
+project(ctopo_test CXX)
+
+# Require C++20
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# FetchContent for Catch2 (header-only testing)
+include(FetchContent)
+FetchContent_Declare(
+  catch2
+  GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+  GIT_TAG v3.4.0
+)
+FetchContent_MakeAvailable(catch2)
+
+# Create a helper header that aggregates all ctopo includes for tests
+# This is tests/ctopo_test_helpers.hpp — created in next task
+
+# Test executables
+add_executable(test_concepts test_concepts.cpp)
+target_link_libraries(test_concepts PRIVATE Catch2::Catch2 ctopo::ctopo)
+target_include_directories(test_concepts PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+
+add_executable(test_handles test_handles.cpp)
+target_link_libraries(test_handles PRIVATE Catch2::Catch2 ctopo::ctopo)
+target_include_directories(test_handles PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+
+add_executable(test_memory test_memory.cpp)
+target_link_libraries(test_memory PRIVATE Catch2::Catch2 ctopo::ctopo)
+target_include_directories(test_memory PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+
+# Register tests with CTest
+include(CTest)
+catch_discover_tests(test_concepts)
+catch_discover_tests(test_handles)
+catch_discover_tests(test_memory)

@@ -65,6 +65,9 @@ export(EXPORT ctopoTargets
   NAMESPACE ctopo::
 )
 
+# Engine submodule
+add_subdirectory(src/engine)
+
 # Test infrastructure
 enable_testing()
 add_subdirectory(tests)
